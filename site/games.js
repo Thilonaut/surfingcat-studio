@@ -32,7 +32,7 @@ window.GAMES = [
     genre: 'Curved-shot boss hunt',
     tagline: ['One shot.', 'One boss.'],
     teaser: 'Draw the arc and hit the boss right in the heart.',
-    lede: 'Draw a curved shot past everything in its way and hit the boss right in the heart. 163 missions in 16 worlds, and every boss you beat turns into a glittering trophy card.',
+    lede: 'Draw a curved shot past everything in its way and hit the boss right in the heart. 170 missions in 17 worlds, and every boss you beat turns into a glittering trophy card.',
     platforms: 'Coming to iPhone and Android',
     logo: 'assets/games/endboss/endboss-logo.png',
     art: 'assets/games/endboss/boss-hit.jpg',
@@ -40,7 +40,7 @@ window.GAMES = [
     cards: ['assets/games/endboss/card0.jpg', 'assets/games/endboss/card80.jpg',
             'assets/games/endboss/card130.jpg', 'assets/games/endboss/card26.jpg'],
     stores: { appStore: '', googlePlay: '' },   // ← store links once live
-    facts: [['163', 'missions'], ['16', 'worlds'], ['163', 'trophy cards']],
+    facts: [['170', 'missions'], ['17', 'worlds'], ['170', 'trophy cards']],
     theme: {                      // the game's own colours, used inside its sections
       bg: '#2b0b52', bg2: '#3d1478', deep: '#1a0636',
       ink: '#ffffff', soft: '#c9b6ff', accent: '#ffd21f', accent2: '#ff3da5',
