@@ -74,7 +74,23 @@ $('setSupport').onclick = () => openUrl('https://surfingcat.studio/support/#endb
 (`@capacitor/browser` öffnet die Seite im In-App-Browser. Ohne das Plugin öffnet `window.open` den System-Browser.)
 Für AdMob in der EU gehört in dieselbe Liste ein Knopf „Privacy choices“, der den Einwilligungsdialog (Google UMP) erneut öffnet.
 
-## Hosting
+## Hosting (GitHub Pages)
+
+Die Seite liegt im Repository https://github.com/Thilonaut/surfingcat-studio.
+GitHub Pages veröffentlicht den Zweig `gh-pages`, der nur den Inhalt von `site/` enthält.
+Vorschau-Adresse: https://thilonaut.github.io/surfingcat-studio/
+
+Änderungen veröffentlichen (im Projektordner):
+
+```bash
+git add -A && git commit -m "Was sich geändert hat"
+git push
+git subtree push --prefix site origin gh-pages
+```
+
+Nach ein bis zwei Minuten ist die neue Version online.
+
+Andere Hoster (falls später gewünscht):
 
 - **Cloudflare Pages / Netlify:** Projekt anlegen, „Build command“ leer lassen, „Output/Publish directory“ = `site`.
 - **GitHub Pages:** Inhalt von `site/` in das veröffentlichte Verzeichnis legen.
