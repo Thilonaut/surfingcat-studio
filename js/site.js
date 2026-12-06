@@ -152,12 +152,16 @@ if ($('feat')) {
   F.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 60) show(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); sx = null; });
   show(0);
 }
+/* invisible copies of the other games' posters keep every game page's poster as tall as the tallest one,
+   so arrows and dots sit at the same height on every page (as on the home carousel) */
+const spacer = g => hero(g, true).replace(/ id="[^"]*"/g, '').replace(/<video[^>]*><\/video>/g, '')
+  .replace(/<h1/g, '<p').replace(/<\/h1>/g, '</p>').replace(/ data-notify="[^"]*"/g, '');
 /* game page: the same poster with arrows to the neighbouring game pages; the page slides in from that side */
 const cur = GAMES.find(g => g.slug === gSlug);
 if (cur && $('ghero')) {
   const i = ORDER.indexOf(cur); heroAt = i; const prev = ORDER[(i - 1 + ORDER.length) % ORDER.length], next = ORDER[(i + 1) % ORDER.length];
   let from = ''; try { from = sessionStorage.getItem('sc-slide') || ''; sessionStorage.removeItem('sc-slide'); } catch (e) {}
-  $('ghero').innerHTML = `<div class="car" style="--dot:${cur.theme.accent}"><div class="slide on${from === '1' ? ' in-r' : from === '-1' ? ' in-l' : ''}">${hero(cur, false)}</div>
+  $('ghero').innerHTML = `<div class="car" style="--dot:${cur.theme.accent}"><div class="slide on${from === '1' ? ' in-r' : from === '-1' ? ' in-l' : ''}">${hero(cur, false)}</div>${ORDER.map(g => `<div class="slide" aria-hidden="true" inert>${spacer(g)}</div>`).join('')}
     <a class="arr prev" href="${gameUrl(prev)}" data-dir="-1" aria-label="Previous game: ${esc(prev.name)}">${ARR(-1)}</a>
     <a class="arr next" href="${gameUrl(next)}" data-dir="1" aria-label="Next game: ${esc(next.name)}">${ARR(1)}</a>
     <div class="dots">${ORDER.map((g, k) => `<a href="${gameUrl(g)}" data-dir="${k > i ? 1 : -1}" aria-label="${esc(g.name)}"${g === cur ? ' aria-current="true"' : ''}></a>`).join('')}</div></div>`;
