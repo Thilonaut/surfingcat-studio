@@ -5,16 +5,17 @@ const A = '../../assets/games/endboss/';
 
 /* ---- world map: names, mission ranges and colours from the game's LEVELS data ---- */
 const WORLDS = [
-  ['meadow', 'Great Tree Meadow', 1, 5, '#5aa844'], ['market', 'Meadow Village', 6, 19, '#e0903a'],
-  ['plateau', 'Mage Plateau', 20, 29, '#9a6ad8'], ['harbor', 'Lake Village', 30, 39, '#3a9ad8'],
-  ['forest', 'Enchanted Forest', 40, 49, '#8a5ad0'], ['alpine', 'Mountain Lake', 50, 59, '#5ac8c8'],
-  ['glade', 'Elven Glade', 60, 71, '#c060d0'], ['alley', 'Wizard Alley', 72, 81, '#9a5ad8'],
-  ['arena', 'Jousting Arena', 82, 91, '#e0602a'], ['castle', 'Castle of Wonders', 92, 101, '#d84a7a'],
-  ['sky', 'Sky Castles', 102, 112, '#8ab8ff'], ['fall', 'Witch Island', 113, 122, '#5ab8f0'],
-  ['royal', 'Royal City', 123, 133, '#e8c050'], ['ship', 'Pirate Ship', 134, 143, '#c8862a'],
-  ['abyss', 'The Abyss', 144, 153, '#6a3ad8'], ['deep', 'Deep Sea', 154, 163, '#2a6ad8']
+  ['meadow', 'Great Tree Meadow', 1, 5, '#5aa844'], ['vale', 'Blossom Vale', 6, 12, '#e88ab8'],
+  ['market', 'Meadow Village', 13, 26, '#e0903a'],
+  ['plateau', 'Mage Plateau', 27, 36, '#9a6ad8'], ['harbor', 'Lake Village', 37, 46, '#3a9ad8'],
+  ['forest', 'Enchanted Forest', 47, 56, '#8a5ad0'], ['alpine', 'Mountain Lake', 57, 66, '#5ac8c8'],
+  ['glade', 'Elven Glade', 67, 78, '#c060d0'], ['alley', 'Wizard Alley', 79, 88, '#9a5ad8'],
+  ['arena', 'Jousting Arena', 89, 98, '#e0602a'], ['castle', 'Castle of Wonders', 99, 108, '#d84a7a'],
+  ['sky', 'Sky Castles', 109, 119, '#8ab8ff'], ['fall', 'Witch Island', 120, 129, '#5ab8f0'],
+  ['royal', 'Royal City', 130, 140, '#e8c050'], ['ship', 'Pirate Ship', 141, 150, '#c8862a'],
+  ['abyss', 'The Abyss', 151, 160, '#6a3ad8'], ['deep', 'Deep Sea', 161, 170, '#2a6ad8']
 ];
-const TOTAL = 163;
+const TOTAL = 170;
 const PICK = ['meadow', 'alley', 'sky', 'ship', 'deep'];   /* the five worlds shown first */
 const card = ([k, n, a, b, c], i) =>
   `<button class="wd" type="button" style="--wc:${c}" data-i="${i}" aria-label="${n}, missions ${a} to ${b}. Show big screenshot">
