@@ -107,16 +107,18 @@ const ORDER = [featured, ...GAMES.filter(g => g !== featured)];
 const ARR = d => `<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="${d < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 let heroAt = -1; // which game the big poster shows right now (index in ORDER)
 const remember = d => { try { sessionStorage.setItem('sc-slide', d); } catch (e) {} };
+const keepY = () => { try { sessionStorage.setItem('sc-y', Math.round(scrollY)); } catch (e) {} };
 /* Games menu: picking a game slides the poster towards it, like the arrows do */
 document.querySelectorAll('#ddm .sw').forEach((a, k) => a.addEventListener('click', () => {
   const t = ORDER.indexOf(GAMES[k]); if (heroAt >= 0 && t !== heroAt) remember(t > heroAt ? 1 : -1);
-  if (heroAt >= 0) try { sessionStorage.setItem('sc-y', Math.round(scrollY)); } catch (e) {}
+  if (heroAt >= 0) keepY();
 }));
-/* ...and the new game page opens at the same height instead of jumping back to the top */
+/* ...and the new game page (from the menu, the arrows, the dots or a swipe) opens at the same height instead of jumping back to the top */
 { let y = null; try { y = sessionStorage.getItem('sc-y'); sessionStorage.removeItem('sc-y'); } catch (e) {}
   if (y && GAMES.some(g => g.slug === gSlug)) {
     const go = () => scrollTo({ top: Math.min(+y, document.documentElement.scrollHeight - innerHeight), behavior: 'instant' });
     go(); addEventListener('DOMContentLoaded', go, { once: true }); addEventListener('pagereveal', go, { once: true });
+    addEventListener('load', () => { if (Math.abs(scrollY - +y) < 400) go(); }, { once: true }); // images above can push the page down
   } }
 /* home: all games in one carousel, featured first; arrows, dots, swipe and arrow keys */
 if ($('feat')) {
@@ -159,10 +161,10 @@ if (cur && $('ghero')) {
     <a class="arr prev" href="${gameUrl(prev)}" data-dir="-1" aria-label="Previous game: ${esc(prev.name)}">${ARR(-1)}</a>
     <a class="arr next" href="${gameUrl(next)}" data-dir="1" aria-label="Next game: ${esc(next.name)}">${ARR(1)}</a>
     <div class="dots">${ORDER.map((g, k) => `<a href="${gameUrl(g)}" data-dir="${k > i ? 1 : -1}" aria-label="${esc(g.name)}"${g === cur ? ' aria-current="true"' : ''}></a>`).join('')}</div></div>`;
-  $('ghero').querySelectorAll('[data-dir]').forEach(a => a.addEventListener('click', () => remember(a.dataset.dir)));
+  $('ghero').querySelectorAll('[data-dir]').forEach(a => a.addEventListener('click', () => { remember(a.dataset.dir); keepY(); }));
   let sx = null; $('ghero').addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
   $('ghero').addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
-    if (Math.abs(dx) > 70) { remember(dx < 0 ? 1 : -1); location.href = gameUrl(dx < 0 ? next : prev); } });
+    if (Math.abs(dx) > 70) { remember(dx < 0 ? 1 : -1); keepY(); location.href = gameUrl(dx < 0 ? next : prev); } });
   /* where the browser supports cross-page view transitions, the old poster stays on screen and slides out while the
      new one slides in, and only the rest of the page fades over; elsewhere the in-r/in-l entry animation above plays */
   addEventListener('pagereveal', e => {
