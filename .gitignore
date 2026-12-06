@@ -1,0 +1,6 @@
+# raw material stays local; only site/ is published
+/brand/
+/assets/
+/draft-endboss-site/
+/.claude/
+.DS_Store
