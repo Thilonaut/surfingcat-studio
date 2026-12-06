@@ -14,7 +14,7 @@
 window.STUDIO = {
   name: 'Surfing Cat Studio',
   domain: 'surfingcat.studio',
-  email: '',          // ← contact address, e.g. hello@yourdomain. Empty = shown as a marked blank.
+  email: 'surfingcat@surfingcat.studio',          // ← contact address, e.g. hello@yourdomain. Empty = shown as a marked blank.
   social: {           // ← full URLs, empty = hidden
     tiktok: '',
     instagram: '',
