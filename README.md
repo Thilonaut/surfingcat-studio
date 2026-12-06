@@ -78,7 +78,9 @@ Für AdMob in der EU gehört in dieselbe Liste ein Knopf „Privacy choices“, 
 
 Die Seite liegt im Repository https://github.com/Thilonaut/surfingcat-studio.
 GitHub Pages veröffentlicht den Zweig `gh-pages`, der nur den Inhalt von `site/` enthält.
-Vorschau-Adresse: https://thilonaut.github.io/surfingcat-studio/
+Live unter https://surfingcat.studio (HTTPS erzwungen; die github.io-Adresse leitet dorthin weiter).
+`site/CNAME` muss bleiben, sonst verliert GitHub die eigene Domain.
+DNS liegt bei Squarespace Domains (4 A + 4 AAAA auf GitHub, `www` → thilonaut.github.io; MX/SPF/DKIM für Google Workspace).
 
 Änderungen veröffentlichen (im Projektordner):
 
