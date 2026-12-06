@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ENDBOSS · Surfing Cat Studio</title>
+<meta name="description" content="ENDBOSS: draw a curved shot and hit the boss right in the heart. 163 missions in 16 worlds. Coming to iPhone and Android.">
+<meta name="theme-color" content="#2b0b52">
+<link rel="icon" href="../../assets/brand/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<meta property="og:title" content="ENDBOSS by Surfing Cat Studio">
+<meta property="og:image" content="../../assets/games/endboss/card142.jpg">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/endboss.css">
+</head>
+<body data-page="game" data-game="endboss">
+<div id="hdr"></div>
+<main>
+  <div id="ghero"></div>
+
+  <section class="band eb deepb" id="worlds" aria-labelledby="w-h"><div class="wrap">
+    <h2 id="w-h">16 worlds to aim through</h2>
+    <p class="lede">From the Great Tree Meadow down to the Deep Sea, every world puts new things between you and the boss. Five of them below, straight from the game. Tap a world to see it big.</p>
+    <div class="maplegend"><div>16<span>worlds</span></div><div>163<span>missions</span></div><div>1<span>shot per boss</span></div></div>
+    <div class="map" id="map"></div>
+  </div></section>
+
+  <section class="band eb play" id="play" aria-labelledby="p-h"><div class="wrap">
+    <div>
+      <h2 id="p-h">Draw the arc</h2>
+      <p class="lede">The whole game in one move. A tree stands between you and the boss, so a straight shot won't do.</p>
+      <ol class="howto">
+        <li><b>1</b><span>Press on the field and drag sideways to bend the white arc.</span></li>
+        <li><b>2</b><span>Watch the heart sway and pick your moment.</span></li>
+        <li><b>3</b><span>Let go. Only a hit in the heart counts.</span></li>
+      </ol>
+      <div class="score"><div><span>Bullseyes</span><b id="hits">0</b></div><div><span>Shots</span><b id="shots">0</b></div><div><span>Best streak</span><b id="best">0</b></div></div>
+    </div>
+    <div class="field" id="field"><canvas id="cv"></canvas><div class="hint" id="hint">Press, drag sideways, let go</div></div>
+  </div></section>
+
+  <section class="band eb deepb" id="bosses" aria-labelledby="b-h"><div class="wrap">
+    <h2 id="b-h">Collect every boss</h2>
+    <p class="lede">Beat a boss and it becomes a trophy card with its power, its crime and your stars. Move over a card to make it shine.</p>
+    <div class="deck" id="deck"></div>
+  </div></section>
+
+  <section class="band eb bongo" id="bongo" aria-labelledby="bo-h"><div class="wrap">
+    <button class="bstage" id="bst" type="button" aria-label="Tap Bongo to drum"><img src="../../assets/games/endboss/bongo.jpg" alt="Bongo the baby troll sitting on a stump with his drum"></button>
+    <div>
+      <h2 id="bo-h">Meet Bongo</h2>
+      <p class="lede">Bongo is the baby troll who tells the story of ENDBOSS, with a drum he never puts down. Tap him.</p>
+      <div class="bubble" id="bub" aria-live="polite">Psst. Bend it left of the tree, then wait for the heart.</div>
+    </div>
+  </div></section>
+
+  <section class="band eb" id="press" aria-labelledby="pr-h"><div class="wrap">
+    <h2 id="pr-h">Press kit</h2>
+    <p class="lede">Free to use for articles and videos about ENDBOSS.</p>
+    <div class="press">
+      <a href="../../assets/games/endboss/trailer.mp4" target="_blank" rel="noopener">Reveal trailer<span>9:16, MP4</span></a>
+      <a href="../../assets/games/endboss/endboss-logo.png" target="_blank" rel="noopener">ENDBOSS logo<span>PNG, transparent</span></a>
+      <a href="../../assets/games/endboss/card142.jpg" target="_blank" rel="noopener">Trophy card<span>Admiral Blackbarrel</span></a>
+      <a href="../../privacy/endboss/index.html" data-href="privacy/endboss/">Privacy policy<span>English and German</span></a>
+    </div>
+  </div></section>
+</main>
+<div id="ftr"></div>
+<script src="../../games.js"></script>
+<script src="../../js/site.js"></script>
+<script src="../../js/endboss.js"></script>
+</body>
+</html>

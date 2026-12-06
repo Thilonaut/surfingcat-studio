@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://surfingcat.studio/sitemap.xml
