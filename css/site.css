@@ -243,3 +243,6 @@ html[data-slide=l]::view-transition-new(hero){animation-name:vtInL}
 @keyframes vtOutL{to{transform:translateX(-100%)}}@keyframes vtOutR{to{transform:translateX(100%)}}
 @keyframes vtInR{from{transform:translateX(100%)}}@keyframes vtInL{from{transform:translateX(-100%)}}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* studio section without the big logo: one text column */
+.studio .wrap{grid-template-columns:minmax(0,1fr)}.studio .wrap>div{max-width:780px}
