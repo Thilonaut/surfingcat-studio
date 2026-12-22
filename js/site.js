@@ -226,6 +226,18 @@ document.addEventListener('click', e => {
 });
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
+/* ---------- home: Evolve stage (tap to change form, pick another boss; evolves once by itself when it comes into view) ---------- */
+if ($('evoStage')) {
+  const st = $('evoStage'), go = $('evoGo'), bs = [...st.querySelectorAll('.evo-b')], ps = [...$('evoPick').children]; let t = 0;
+  const set = up => { clearTimeout(t); st.classList.toggle('up', up); go.textContent = up ? 'Calm down' : 'Evolve!';
+    bs.forEach(b => { b.querySelector('.n').setAttribute('aria-hidden', up); b.querySelector('.e').setAttribute('aria-hidden', !up); }); };
+  set(false);
+  go.onclick = () => set(!st.classList.contains('up'));
+  ps.forEach((p, i) => p.onclick = () => { set(false); bs.forEach((b, k) => b.classList.toggle('on', k === i));
+    ps.forEach((q, k) => q.setAttribute('aria-pressed', k === i)); t = setTimeout(() => set(true), 700); });
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); t = setTimeout(() => set(true), 900); } }, { threshold: .6 }); io.observe(st); }
+}
+
 /* ---------- fill marked blanks from STUDIO ---------- */
 document.querySelectorAll('[data-fill]').forEach(el => { const v = S[el.dataset.fill]; if (v) { el.textContent = v; el.classList.remove('blank'); if (el.tagName === 'A') el.href = 'mailto:' + v; } });
 document.querySelectorAll('[data-href]').forEach(a => { a.href = page(a.dataset.href); });

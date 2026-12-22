@@ -246,3 +246,29 @@ html[data-slide=l]::view-transition-new(hero){animation-name:vtInL}
 
 /* studio section without the big logo: one text column */
 .studio .wrap{grid-template-columns:minmax(0,1fr)}.studio .wrap>div{max-width:780px}
+
+/* home: Evolve, text column + stage where a boss changes into its evolved form */
+.evo{background:linear-gradient(180deg,#1a0636,#4a1696 45%,#1a0636)}
+.evo+.wave{background:#1a0636}
+.evo .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
+.evo h2{color:var(--acc);font-size:clamp(56px,8vw,96px);margin-bottom:18px}
+.evo-l{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:14px;color:var(--soft)}
+.evo-l li{border-left:4px solid var(--acc2);padding-left:14px;max-width:54ch}
+.evo-l b{display:block;font:400 24px/1.1 var(--gfont);letter-spacing:.03em;color:#fff;margin-bottom:2px}
+.evo-stage{position:relative;max-width:500px;margin:0 auto;aspect-ratio:1;border-radius:32px;overflow:hidden;background:radial-gradient(circle at 50% 55%,#6a2cc8,#2b0b52 72%);box-shadow:0 0 0 5px var(--acc),0 24px 60px rgba(0,0,0,.5)}
+.evo-b{position:absolute;inset:0 0 58px;visibility:hidden}
+.evo-b.on{visibility:visible}
+.evo-b::before{content:"";position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,var(--gl),transparent 66%);opacity:0;transition:opacity .5s}
+.evo-b img{position:absolute;inset:3%;width:94%;height:94%;object-fit:contain;transition:opacity .28s,transform .5s cubic-bezier(.2,1.5,.4,1),filter .28s}
+.evo-b .e{-webkit-mask-image:radial-gradient(circle at 50% 54%,#000 58%,transparent 70%);mask-image:radial-gradient(circle at 50% 54%,#000 58%,transparent 70%);opacity:0;transform:scale(.8);filter:brightness(4)}
+.evo-stage.up .evo-b .n{opacity:0;transform:scale(1.1);filter:brightness(4)}
+.evo-stage.up .evo-b .e{opacity:1;transform:none;filter:none}
+.evo-stage.up .evo-b::before{opacity:.5}
+.evo-go{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);min-width:170px;min-height:50px;padding:8px 24px;border:0;border-radius:16px;font:400 27px/1 var(--gfont);letter-spacing:.05em;white-space:nowrap;color:#fff;background:var(--acc2);box-shadow:0 5px 0 #a3176a;cursor:pointer}
+.evo-go:active{transform:translate(-50%,3px);box-shadow:0 2px 0 #a3176a}
+.evo-p{display:flex;justify-content:center;gap:12px;margin-top:20px}
+.evo-p button{flex:0 1 130px;min-width:0;padding:8px 6px;border:0;border-radius:16px;background:#1a0636;color:var(--soft);font:800 13px/1.2 var(--text);cursor:pointer}
+.evo-p button img{display:block;width:56px;height:56px;margin:0 auto 4px;object-fit:contain}
+.evo-p [aria-pressed=true]{color:#fff;box-shadow:0 0 0 3px var(--acc)}
+.evo-go:focus-visible,.evo-p button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:900px){.evo .wrap{grid-template-columns:minmax(0,1fr)}}
